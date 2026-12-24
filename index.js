@@ -4,7 +4,8 @@ const { routeData } = require('./router');
 const app = express();
 app.use(express.json());
 
-const SECRET = process.env.SECRET_TOKEN || 'mera-secret-123';
+const SECRET = process.env.SECRET_TOKEN;
+if (!SECRET) throw new Error('SECRET_TOKEN is not set');
 
 app.post('/webhook', async (req, res) => {
   // Step 1: Secret verify karo
